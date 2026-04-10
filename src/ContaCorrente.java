@@ -1,14 +1,24 @@
-
 public class ContaCorrente extends Conta {
 
-	public ContaCorrente(Cliente cliente) {
-		super(cliente);
-	}
+    private double limite = 500;
 
-	@Override
-	public void imprimirExtrato() {
-		System.out.println("=== Extrato Conta Corrente ===");
-		super.imprimirInfosComuns();
-	}
-	
+    public ContaCorrente(Cliente cliente) {
+        super(cliente);
+    }
+
+    @Override
+    public void sacar(double valor) {
+        if (valor > saldo + limite) {
+            System.out.println("Limite insuficiente!");
+            return;
+        }
+        saldo -= valor;
+        historico.add("Saque CC: -" + valor);
+    }
+
+    @Override
+    public void imprimirExtrato() {
+        System.out.println("=== Conta Corrente ===");
+        imprimirInfosComuns();
+    }
 }
